@@ -23,15 +23,6 @@ set(QT_MINIMUM_VERSION "6.10.0")
 set(GLIB_MINIMUM_VERSION "2.41.0") # Mime Apps new implementation
 
 find_package(lxqt2-build-tools ${LXQTBT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt6 ${QT_MINIMUM_VERSION} CONFIG REQUIRED Widgets Svg Xml DBus)
-find_package(GLIB ${GLIB_MINIMUM_VERSION} REQUIRED COMPONENTS gobject gio gio-unix)
-find_package(XTerm)
-find_package(Qt6GuiPrivate ${QT_MINIMUM_VERSION} REQUIRED)
-
-include(GNUInstallDirs)             # Standard directories for installation
-include(CMakePackageConfigHelpers)
-include(GenerateExportHeader)
-
 include(LXQtConfigVars)
 include(LXQtPreventInSourceBuilds)
 include(LXQtCreatePkgConfigFile)
@@ -42,7 +33,13 @@ include(LXQtCompilerSettings NO_POLICY_SCOPE)
 # drawback.
 include(compiler_settings NO_POLICY_SCOPE)
 
-set(CMAKE_AUTOMOC ON)
+find_package(Qt6 ${QT_MINIMUM_VERSION} CONFIG REQUIRED Widgets Svg Xml DBus GuiPrivate)
+find_package(GLIB ${GLIB_MINIMUM_VERSION} REQUIRED COMPONENTS gobject gio gio-unix)
+find_package(XTerm)
+
+include(GNUInstallDirs)             # Standard directories for installation
+include(CMakePackageConfigHelpers)
+include(GenerateExportHeader)
 
 if (BUILD_TESTS)
     find_package(Qt6 ${QT_MINIMUM_VERSION} CONFIG REQUIRED Test)
